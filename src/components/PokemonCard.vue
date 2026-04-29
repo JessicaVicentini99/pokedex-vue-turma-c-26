@@ -19,7 +19,13 @@ export default {
          imagemPokemon() {
             if (this.pokemon){
                 let id = this.pokemon.url.split('/').filter(Boolean).pop()
-                return `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated/${id}.gif`
+                console.log(id)
+                if (id <= 649) {
+                    return `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated/${id}.gif`
+                } else {
+                    return `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${id}.png`
+                }
+                
             } else {
                 return ''
             }
@@ -40,7 +46,7 @@ export default {
 <template>
     <b-card
         :title="pokemonName"
-        class="text-center mb-3"
+        class="text-center mb-3 card-pokedex"
     >
         <b-img
             :src="imagemPokemon"
@@ -51,3 +57,8 @@ export default {
         </b-button>
     </b-card>
 </template>
+<style>
+.card-pokedex{
+    width: 200px;
+}
+</style>
